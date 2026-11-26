@@ -1,0 +1,9 @@
+Coloque aqui os áudios da Mika, com estes nomes exatos (m4a ou mp3):
+01_boas_vindas.m4a
+02_viagens.m4a
+03_gostos.m4a
+04_convite_telegram.m4a
+05_onde_compro.m4a
+06_instagram.m4a
+07_despedida.m4a
+Áudio que não estiver aqui simplesmente não aparece no chat.

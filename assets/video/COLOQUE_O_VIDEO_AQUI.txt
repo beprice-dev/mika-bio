@@ -1,0 +1,2 @@
+Vídeo do topo (opcional): mika_hero.mp4, vertical, 5 a 8 segundos, sem som, até ~4 MB.
+Depois de colocar o arquivo, abra js/config.js e troque  videoUrl: ''  por  videoUrl: 'assets/video/mika_hero.mp4'
