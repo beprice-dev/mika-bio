@@ -8,7 +8,7 @@ window.MIKA = {
   apelido: 'Mika',
   instagram: 'https://www.instagram.com/souamika.ela',
   instagramUser: '@souamika.ela',
-  telegram: 'https://t.me/+rzfsETUZ8yg1YTA0',
+  telegram: 'https://t.me/+80LNT9JMam5hMWVk',
 
   /* Fotos (troque o arquivo na pasta img mantendo o mesmo nome) */
   fotos: {
