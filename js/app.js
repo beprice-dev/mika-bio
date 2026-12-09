@@ -33,6 +33,13 @@ if (C.videoUrl && !RM) {
   v.src = C.videoUrl;
   v.addEventListener("canplay", () => { $("#media").replaceChildren(v); v.play().catch(() => {}); }, {once: true});
   v.load();
+
+  /* botão "Vem falar comigo" só libera quando ela aponta pro chat no vídeo (~4.6s) */
+  const heroCta = $("#heroCta");
+  heroCta.disabled = true;
+  const unlockCta = () => { heroCta.disabled = false; heroCta.classList.add("cta-ready"); v.removeEventListener("timeupdate", onTime); };
+  function onTime() { if (v.currentTime >= 4.6) unlockCta(); }
+  v.addEventListener("timeupdate", onTime);
 }
 
 function shopItems() { return (C.ondeEuCompro || []).filter(x => x && x.link && x.marca); }

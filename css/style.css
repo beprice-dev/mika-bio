@@ -49,6 +49,8 @@ h1{font:italic 400 84px/.95 var(--d);letter-spacing:-.02em;margin:4px 0 8px}
 .btn.pri{background:var(--ouro);color:var(--bg)}
 .btn.pri:hover{background:var(--ouro2)}
 .btn.pri .av{width:38px;height:38px;margin-left:-14px;box-shadow:0 0 0 2px var(--bg)}
+.btn.pri:disabled{opacity:.45;filter:grayscale(.5);pointer-events:none}
+.btn.pri.cta-ready{animation:rise .5s var(--ease) both}
 .btn.ghost{border:1.5px solid var(--linha2);color:var(--tx);background:#1A131059}
 .btn.ghost:hover{border-color:var(--ouro)}
 .btn.ghost svg{color:var(--azul)}

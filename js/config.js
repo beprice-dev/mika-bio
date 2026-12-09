@@ -20,10 +20,11 @@ window.MIKA = {
   /* Vídeo do topo (opcional). Vazio = mostra a foto.
      Ex.: 'assets/video/mika_hero.mp4' (curto, sem som, em loop, até ~4 MB).
      Quem pede "menos movimento" no celular vê só a foto. */
-  videoUrl: '',
+  videoUrl: 'video/mika_hero.mp4',
 
-  /* A conversa abre sozinha depois deste tempo (milissegundos). 0 = não abre sozinha. */
-  abrirApos: 3200,
+  /* A conversa abre sozinha depois deste tempo (milissegundos). 0 = não abre sozinha.
+     Ajustado pro instante em que ela aponta no vídeo do topo (~4.6s). */
+  abrirApos: 4700,
 
   /* ÁUDIOS DA MIKA (voz sintética; o chat mostra o selo "voz sintética").
      Coloque o arquivo em assets/audio/ com o nome exato (ex.: 01_boas_vindas.m4a).
