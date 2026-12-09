@@ -25,20 +25,30 @@ const setLink = (sel, url) => { const a = $(sel); if (a) a.href = url; };
 setLink("#igTop", C.instagram); setLink("#igBtn", C.instagram); setLink("#heroTg", C.telegram); setLink("#tgBtn", C.telegram);
 $("#igUser").textContent = C.instagramUser; $("#igFoot").textContent = C.instagramUser;
 
-/* vídeo do topo (opcional, sem som, em loop; a foto fica de reserva) */
+/* vídeo do topo (em loop; a foto fica de reserva). Começa mudo pra autoplay
+   funcionar em todo navegador e libera o áudio (fala dela) no primeiro toque/clique. */
 if (C.videoUrl && !RM) {
   const v = el("video", "poster");
   Object.assign(v, {muted: true, loop: true, playsInline: true, autoplay: true, preload: "metadata", poster: C.fotos.topoJpg});
-  v.setAttribute("muted", ""); v.setAttribute("playsinline", ""); v.setAttribute("aria-hidden", "true");
+  v.setAttribute("muted", ""); v.setAttribute("playsinline", "");
   v.src = C.videoUrl;
   v.addEventListener("canplay", () => { $("#media").replaceChildren(v); v.play().catch(() => {}); }, {once: true});
   v.load();
 
-  /* botão "Vem falar comigo" só libera quando ela aponta pro chat no vídeo (~4.6s) */
+  const unmute = () => { v.muted = false; document.removeEventListener("pointerdown", unmute); document.removeEventListener("keydown", unmute); };
+  document.addEventListener("pointerdown", unmute, {once: true});
+  document.addEventListener("keydown", unmute, {once: true});
+
+  /* botão "Vem falar comigo" e abertura automática só liberam quando a mão dela
+     já apareceu apontando pro chat no vídeo (confirmado frame a frame: ~5.3s) */
   const heroCta = $("#heroCta");
   heroCta.disabled = true;
-  const unlockCta = () => { heroCta.disabled = false; heroCta.classList.add("cta-ready"); v.removeEventListener("timeupdate", onTime); };
-  function onTime() { if (v.currentTime >= 4.6) unlockCta(); }
+  function onTime() {
+    if (v.currentTime < 5.3) return;
+    v.removeEventListener("timeupdate", onTime);
+    heroCta.disabled = false; heroCta.classList.add("cta-ready");
+    if (C.abrirApos > 0 && !P.has("fechado") && !userActed && !open) openChat(true);
+  }
   v.addEventListener("timeupdate", onTime);
 }
 
