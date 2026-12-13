@@ -140,7 +140,7 @@ function actionCard(kind) {
     const a = el("a", "btn " + (kind === "instagram" ? "ghost" : "pri"));
     a.href = kind === "telegram" ? C.telegram : kind === "planner" ? C.planner.link : kind === "brinde" ? C.planner.brinde : C.instagram; a.target = "_blank"; a.rel = "noopener";
     if (kind === "brinde") a.setAttribute("download", "");
-    a.append(icon(kind === "telegram" ? "tg" : (kind === "planner" || kind === "brinde") ? "heart" : "ig"), el("span", "", kind === "telegram" ? "Prévias exclusivas no Telegram" : kind === "planner" ? "Quero meu planner · " + C.planner.preco + " no Pix" : kind === "brinde" ? "🎁 Baixar meus 7 dias grátis (PDF)" : "Seguir " + C.instagramUser));
+    a.append(icon(kind === "telegram" ? "tg" : (kind === "planner" || kind === "brinde") ? "heart" : "ig"), el("span", "", kind === "telegram" ? "Prévias exclusivas no Telegram" : kind === "planner" ? "Quero meu planner · " + C.planner.preco + " no Pix" : kind === "brinde" ? "🎁 Baixar meu presente de fim de ano (PDF)" : "Seguir " + C.instagramUser));
     a.dataset.kind = kind; w.append(a);
   }
   log.append(w); scroll();

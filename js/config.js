@@ -18,7 +18,7 @@ window.MIKA = {
     preco: 'R$ 27,90',
     worker: 'https://mika-planner.painel-demo.workers.dev',
     link: 'https://www.asaas.com/000/c/pn6ikec07dgc2lt0',
-    brinde: 'brinde/amostra-7-dias-mika.pdf'
+    brinde: 'brinde/fechando-o-ano-mika.pdf'
   },
 
   /* Fotos (troque o arquivo na pasta img mantendo o mesmo nome) */

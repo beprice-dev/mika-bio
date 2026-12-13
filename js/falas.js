@@ -32,7 +32,7 @@ window.MIKA_FALAS = {
     compras:   'Onde você compra?',
     planner:   'Meu planner 🌸',
     planner_oferta: 'Mostra 💌',
-    planner_brinde: 'Quero o brinde grátis 🎁',
+    planner_brinde: 'Quero o presente de fim de ano 🎁',
     planner_brinde_depois: 'Baixei, e agora?',
     planner_digital: 'É digital ou físico?',
     planner_serve: 'Serve pra mim?',
@@ -367,15 +367,15 @@ window.MIKA_FALAS = {
       botoes: ['planner_brinde', 'planner_oferta', 'sobre']
     },
 
-    /* brinde grátis: isca real (7 devocionais + checklist), aquece e qualifica */
+    /* brinde: NÃO é pedaço do planner (erro corrigido 13/12). Isca sazonal que
+       resolve o fim de ano e revela o problema do ano inteiro, que o planner resolve. */
     planner_brinde: {
-      palavras: ['quero o brinde', 'manda o brinde', 'brinde gratis', 'amostra gratis', 'quero a amostra', 'presentinho', '7 dias gratis', 'sete dias'],
+      palavras: ['quero o brinde', 'manda o brinde', 'brinde gratis', 'presentinho', 'presente de fim de ano', 'fechando o ano', 'casa em paz', 'quero o presente'],
       acao: 'brinde',
-      imagens: ['img/planner/capa.jpg', 'img/planner/devocional.jpg', 'img/planner/checklist.jpg'],
       respostas: [
-        ["Ai, eu sabia que era das minhas 🥹", "\"{resposta}\"... é exatamente pra sair disso que eu fiz o planner", "mas ó, antes de qualquer coisa: te preparei um presentinho 🎁", "são os 7 primeiros devocionais do planner + o checklist da casa da semana, em PDF, grátis", "toca aqui embaixo, baixa no celular e usa essa semana comigo 🌸", "depois você me conta como foi, tá?"],
-        ["Então escuta essa 💌", "separei pra você uma amostra grátis do meu planner: 7 manhãs de devocional curtinho, do jeitinho que minha mãe fazia com o café do lado", "e o checklist da casa pra você não viver mais no modo apagar incêndio", "baixa aqui embaixo, é presente meu 🎁", "usa essa semana e volta pra me contar, combinado?"],
-        ["Você merece começar leve, amor 🌸", "por isso o comecinho é grátis: 7 devocionais + checklist da semana, direto no seu celular", "sem cadastro, sem pegadinha — é pra você sentir se combina com a sua rotina", "toca aqui e baixa o seu 🎁"]
+        ["Ai, eu sabia que era das minhas 🥹", "\"{resposta}\"... dezembro pesa justamente em quem cuida de todo mundo, né?", "por isso te preparei um presentinho 🎁", "chama Fechando o Ano com a Casa em Paz: 7 dias, 15 minutinhos por dia, pra terminar dezembro sem sufoco", "gaveta da bagunça, geladeira pras festas, contas de fim de ano, seu cantinho com Deus… um passinho por dia 🌸", "toca aqui embaixo, baixa no celular e faz comigo essa semana. Depois me conta como foi, tá?"],
+        ["Então escuta essa 💌", "minha mãe dizia que ano bem fechado é ano bem começado", "preparei um presente pra você fechar esse ano leve: 7 dias curtinhos pra deixar a casa pronta pras festas e a cabeça em paz pra janeiro", "sem cadastro, sem pegadinha — é presente meu 🎁", "baixa aqui embaixo e usa essa semana, combinado?"],
+        ["Você merece terminar o ano leve, amor 🌸", "te preparei o Fechando o Ano com a Casa em Paz: um cantinho da casa e da cabeça por dia, 15 minutinhos, sem perfeição", "é pra você chegar em janeiro com a sensação de \"eu dei conta\" — porque você deu 💌", "toca aqui e baixa o seu presente 🎁"]
       ],
       botoes: ['planner_brinde_depois', 'planner_oferta', 'planner_depois']
     },
@@ -385,8 +385,8 @@ window.MIKA_FALAS = {
       acao: 'planner',
       imagens: ['img/planner/capa.jpg', 'img/planner/financas.jpg'],
       respostas: [
-        ["Aaaai, que alegria 🌸", "então imagina o mês inteiro assim: são 30 devocionais no completo, não só 7", "mais os 12 meses de 2027 organizados, o checklist completo da casa e o controle do dinheiro mês a mês", "tudo letra grande, pra ler com o café sem forçar a vista", "o completo é R$ 27,90 no Pix, uma vez só — menos de 8 centavos por dia do ano 💌", "toca aqui embaixo que eu te entrego na hora. E não estranha: no pagamento aparece minha empresa, Price Digital, sou eu mesma 🌸"],
-        ["Viu como é levinho? 🥹", "o brinde é só a primeira semana. No completo tem o ano inteiro: devocional, casa, dinheiro e os princípios da minha mãe pra você escrever os seus", "58 páginas, R$ 27,90 uma vez só no Pix, com garantia de 7 dias", "janeiro é o mês de recomeçar — começa organizada dessa vez, vai 💌"]
+        ["Aaaai, que alegria 🌸", "o presente cuidou do seu dezembro. Agora imagina essa mesma leveza o ano inteiro", "é pra isso que fiz o Planner Princípios da Minha Mãe 2027: 30 devocionais pras suas manhãs, os 12 meses organizados, checklist da casa e o dinheiro anotado mês a mês", "tudo letra grande, pra ler com o café sem forçar a vista", "é R$ 27,90 no Pix, uma vez só — menos de 8 centavos por dia do ano 💌", "toca aqui embaixo que eu te entrego na hora. E não estranha: no pagamento aparece minha empresa, Price Digital, sou eu mesma 🌸"],
+        ["Viu como 15 minutinhos mudam a sensação? 🥹", "o presente fecha o ano; o planner cuida de 2027 inteiro: devocional de manhã, casa em ordem, dinheiro sob controle e os princípios da minha mãe pra você escrever os seus", "58 páginas, R$ 27,90 uma vez só no Pix, com garantia de 7 dias", "janeiro é o mês de recomeçar — começa organizada dessa vez, vai 💌"]
       ],
       botoes: ['planner_conteudo', 'planner_garantia', 'planner_depois']
     },
