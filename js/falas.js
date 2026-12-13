@@ -352,10 +352,10 @@ window.MIKA_FALAS = {
     planner: {
       palavras: ['planner', 'agenda', 'devocional', 'organizar a casa', 'organizacao', 'checklist', 'principios da minha mae', 'fe e rotina', 'casa e fe', 'rotina da casa'],
       respostas: [
-        ["Ai, posso te mostrar uma coisa que eu fiz? 🌸", "mas antes me conta: como você organiza sua semana e sua casa hoje?"],
-        ["Esse é meu segredinho rsrs", "me fala: o que mais pesa na sua rotina hoje?"],
-        ["Fiz um planner pensando nas mulheres que cuidam de tudo 💌", "você também sente a cabeça cheia de coisa pra lembrar?"],
-        ["Allora... esse assunto é especial pra mim", "como tá sua rotina em casa, amor? bagunçada ou sob controle?"]
+        ["Ai, posso te contar uma coisa? 🌸", "minha mãe sempre dizia: casa organizada começa na cabeça descansada", "me fala de você: o que mais pesa na sua rotina hoje?"],
+        ["Esse assunto mexe comigo, sabia? 🥹", "é a mulher que cuida da casa, de todo mundo... e esquece dela", "você também sente a cabeça cheia de coisa pra lembrar?"],
+        ["Fiz uma coisa pensando na gente 💌", "mas antes me conta: como você organiza sua semana e sua casa hoje?"],
+        ["Allora... princípios de mãe a gente carrega pra vida, né?", "me fala: sua rotina tá sob controle ou tá no modo apagar incêndio?"]
       ],
       pergunta: 'planner_oferta',
       botoes: ['planner_oferta', 'sobre']
@@ -364,9 +364,10 @@ window.MIKA_FALAS = {
     planner_oferta: {
       acao: 'planner',
       respostas: [
-        ["Eu te entendo, amor 🥹", "foi por isso que fiz o Planner Princípios da Minha Mãe — Casa, Fé e Rotina 2027", "30 devocionais curtinhos, planner do ano todo com letra grande, checklist da casa e controle simples do dinheiro", "R$ 27,90 no Pix, uma vez só. Pagou, recebeu na hora 💌"],
-        ["Então você é das minhas 🌸", "meu planner junta casa, fé e rotina num lugar só, sem complicação", "letra grande, um passinho por dia", "tá R$ 27,90 no Pix, e chega na hora"],
-        ["Ai, obrigada por me contar 💋", "olha o que eu preparei pra gente: meu Planner Princípios da Minha Mãe 2027", "devocional, casa organizada e dinheiro sob controle, tudo simples", "R$ 27,90 no Pix, uma vez só"]
+        ["Eu te entendo demais, amor 🥹", "foi exatamente por isso que eu fiz o Planner Princípios da Minha Mãe — Casa, Fé e Rotina 2027", "são 58 páginas: 30 devocionais curtinhos pra começar o dia com Deus, planner do ano todo, checklist da casa e controle simples do dinheiro", "tudo com letra grande, sem complicação, um passinho por dia", "é R$ 27,90 uma vez só no Pix — menos de 8 centavos por dia do ano", "pagou, ele chega na hora pra você começar 2027 leve 🌸"],
+        ["Então você é das minhas mesmo 🌸", "olha o que eu preparei: meu Planner Princípios da Minha Mãe 2027", "devocional de manhã, casa organizada sem se esgotar e o dinheiro da casa sob controle", "58 páginas pensadas pra mulher que cuida de tudo e merece cuidar dela também", "R$ 27,90 no Pix, pagamento único, sem mensalidade", "janeiro é o mês de recomeçar — que tal começar organizada dessa vez? 💌"],
+        ["Ai, obrigada por confiar em mim 💋", "deixa eu te mostrar o que vai te ajudar: o Planner Princípios da Minha Mãe — Casa, Fé e Rotina 2027", "30 dias de devocional, metas e meses do ano, checklist diário, semanal e mensal da casa e finanças domésticas simples", "letra grande, linguagem simples, feito pra usar de verdade — não pra ficar na gaveta", "sai por R$ 27,90 no Pix, uma vez só, e você recebe na hora", "toca aqui embaixo que eu te entrego o seu 🌸"],
+        ["Sabe o que minha mãe falava? 🥹", "quem não organiza a casa, vive cansada dentro dela", "por isso fiz esse planner: fé, casa e rotina num lugar só, do jeitinho que ela me ensinou", "58 páginas, 30 devocionais, checklist completo e controle do dinheiro", "R$ 27,90 no Pix — menos que uma pizza pra organizar seu ano inteiro", "pagamento seguro e entrega na hora, amor 💌"]
       ],
       botoes: ['planner_digital', 'planner_serve', 'planner_depois']
     },
@@ -374,8 +375,8 @@ window.MIKA_FALAS = {
     planner_digital: {
       acao: 'planner',
       respostas: [
-        ["É digital, amor 💌", "você recebe o PDF na hora do pagamento", "usa no celular ou imprime do seu jeitinho"],
-        ["Digital, pra chegar rapidinho 🌸", "pagou no Pix, o planner é seu na hora"]
+        ["É digital, amor 💌", "pagou no Pix, você recebe o PDF na hora — sem esperar correio, sem frete", "usa no celular ou imprime só as páginas que quiser", "ele fica seu pra sempre, tá?"],
+        ["Digital, e isso é a melhor parte 🌸", "chega rapidinho no seu celular assim que o Pix confirma", "aí você imprime do seu jeitinho ou usa direto na tela", "quer o seu agora? é só tocar aqui embaixo"]
       ],
       botoes: ['planner_serve', 'planner_depois']
     },
@@ -383,16 +384,16 @@ window.MIKA_FALAS = {
     planner_serve: {
       acao: 'planner',
       respostas: [
-        ["Ele foi feito pra mulher que cuida de tudo 🥹", "letra grande, sem complicação, um passinho por dia", "sem perfeição, com constância"],
-        ["Se sua cabeça vive cheia, serve sim 🌸", "é pra organizar a casa, a fé e a rotina sem se esgotar"]
+        ["Serve, e foi feito pensando em você 🥹", "letra grande, sem palavra difícil, um passinho por dia", "não é pra mulher perfeita, é pra mulher real que cuida de tudo", "em 5 minutinhos por dia sua casa e sua cabeça já respiram melhor"],
+        ["Se sua cabeça vive cheia, é pra você sim 🌸", "devocional curtinho, checklist pronto e dinheiro organizado sem planilha complicada", "sem perfeição, com constância — do jeito que minha mãe ensinava", "por R$ 27,90 uma vez só, vale começar janeiro assim, né?"]
       ],
       botoes: ['planner_digital', 'planner_depois']
     },
 
     planner_depois: {
       respostas: [
-        ["Tá bom, sem pressa 💌", "ele fica aqui na minha página quando você quiser", "me segue no Instagram pra gente não se perder?"],
-        ["Claro, amor 🌸", "quando quiser, é só voltar aqui e me pedir o planner"]
+        ["Tá bom, sem pressa nenhuma 💌", "só lembra: janeiro passa rápido e a bagunça fica rsrs", "quando quiser começar leve, volta aqui que eu te entrego na hora", "me segue no Instagram pra gente não se perder?"],
+        ["Claro, amor 🌸", "pensa com carinho: é menos de 8 centavos por dia pra organizar seu ano", "ele fica aqui te esperando, tá?"]
       ],
       botoes: ['instagram', 'sobre']
     },
