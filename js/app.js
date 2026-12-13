@@ -127,6 +127,15 @@ async function typeFor(text, t) {
 function actionCard(kind) {
   const w = el("div", kind === "compras" ? "shopc new" : "lk new");
   if (kind === "compras") { const ul = el("ul", "shop"); shopList(ul); w.append(ul); }
+  else if (kind === "planner" && C.planner.worker) {
+    /* Pix dentro da conversa (abrirPixNoChat, no fim deste arquivo):
+       botão, não link — a cliente não sai do chat pra pagar. */
+    const b = el("button", "btn pri");
+    b.type = "button"; b.dataset.kind = kind;
+    b.append(icon("heart"), el("span", "", "Quero meu planner · " + C.planner.preco + " no Pix"));
+    b.addEventListener("click", () => abrirPixNoChat());
+    w.append(b);
+  }
   else {
     const a = el("a", "btn " + (kind === "instagram" ? "ghost" : "pri"));
     a.href = kind === "telegram" ? C.telegram : kind === "planner" ? C.planner.link : kind === "brinde" ? C.planner.brinde : C.instagram; a.target = "_blank"; a.rel = "noopener";
@@ -296,5 +305,67 @@ syncLauncher();
 $("#launcher").hidden = false;
 if (C.abrirApos > 0 && !P.has("fechado")) setTimeout(() => { if (!userActed && !open) openChat(true); }, FAST ? 50 : C.abrirApos);
 
-window.__mika = {get open() { return open; }, openChat, closeChat, userText, match, get history() { return history.slice(); }};
+/* ================= Pix dentro da conversa (modelo Match) =================
+   Colado de mika-worker/chat-patch/pix-no-chat.js. Fica DENTRO do IIFE
+   (usa C, el, log e scroll daqui); fora dele quebraria. O actionCard do
+   planner chama abrirPixNoChat() quando C.planner.worker está preenchido;
+   sem worker, o botão volta a ser o link Asaas (reserva). */
+function abrirPixNoChat() {
+  const base = (C.planner.worker || "").replace(/\/$/, "");
+  if (!base) { window.open(C.planner.link, "_blank", "noopener"); return; }
+  const aberta = log.querySelector(".pixbox");
+  if (aberta) { aberta.scrollIntoView({block: "center"}); return; }
+  const w = el("div", "lk new pixbox");
+  w.style.cssText = "width:min(330px,88%)";
+  w.innerHTML = `
+    <p style="margin:0 0 8px">Pra eu te entregar aqui mesmo, me passa rapidinho:</p>
+    <input class="pix-nome" placeholder="Seu nome completo" autocomplete="name" style="width:100%;margin:4px 0;padding:10px;border-radius:10px;border:1px solid #ccc;box-sizing:border-box">
+    <input class="pix-email" placeholder="Seu e-mail" type="email" autocomplete="email" style="width:100%;margin:4px 0;padding:10px;border-radius:10px;border:1px solid #ccc;box-sizing:border-box">
+    <input class="pix-cpf" placeholder="Seu CPF (só números)" inputmode="numeric" style="width:100%;margin:4px 0;padding:10px;border-radius:10px;border:1px solid #ccc;box-sizing:border-box">
+    <small>O CPF é exigido pelo banco pra gerar o Pix. O pagamento sai em nome da minha empresa, Price Digital.</small>
+    <button class="btn pri pix-gerar" type="button" style="width:100%;margin-top:8px">Gerar meu Pix · ${C.planner.preco}</button>
+    <p class="pix-erro" style="color:#b00;margin:6px 0 0"></p>`;
+  log.append(w); scroll();
+  w.querySelector(".pix-gerar").addEventListener("click", async (ev) => {
+    const btn = ev.currentTarget, erro = w.querySelector(".pix-erro");
+    btn.disabled = true; btn.textContent = "Gerando seu Pix…"; erro.textContent = "";
+    try {
+      const r = await fetch(base + "/api/pedido", { method: "POST", headers: { "content-type": "application/json" },
+        body: JSON.stringify({ nome: w.querySelector(".pix-nome").value, email: w.querySelector(".pix-email").value, cpf: w.querySelector(".pix-cpf").value }) });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(j.erro === "cpf" ? "Confere o CPF pra mim? Parece incompleto." : j.erro === "dados" ? "Faltou nome ou e-mail, amor." : j.erro === "limite" ? "Muita tentativa seguida, amor. Espera um pouquinho e tenta de novo?" : "Deu um probleminha aqui. Tenta de novo?");
+      w.innerHTML = `
+        <p style="margin:0 0 8px">Prontinho! Paga aqui mesmo, sem sair da nossa conversa 💌</p>
+        <img alt="QR Code Pix" style="width:220px;max-width:100%;border-radius:12px" src="data:image/png;base64,${j.qr}">
+        <button class="btn pri pix-copiar" type="button" style="width:100%;margin-top:8px">Copiar código Pix</button>
+        <p class="pix-status" style="margin:8px 0 0">Assim que o Pix cair, eu te entrego o planner aqui. Fica nesta tela, tá?</p>`;
+      scroll();
+      w.querySelector(".pix-copiar").addEventListener("click", async (e2) => {
+        try { await navigator.clipboard.writeText(j.payload); e2.currentTarget.textContent = "Código copiado ✓"; } catch { prompt("Copia o código Pix:", j.payload); }
+      });
+      const t0 = Date.now();
+      const poll = async () => {
+        const st = w.querySelector(".pix-status");
+        if (!st) return;
+        if (Date.now() - t0 > 30 * 60e3) { st.textContent = "O Pix expirou. Toca de novo no planner que eu gero outro pra você."; w.classList.remove("pixbox"); return; }
+        try {
+          const s = await (await fetch(`${base}/api/status?id=${j.id}&t=${j.token}`)).json();
+          if (s.status === "pago" && s.pdf) {
+            w.innerHTML = `<p style="margin:0 0 8px">Recebi! 🎉 Seu planner chegou, amor. Baixa aqui e guarda com carinho:</p>
+              <a class="btn pri" style="width:100%;box-sizing:border-box" href="${base}${s.pdf}" target="_blank" rel="noopener" download>📥 Baixar meu planner (PDF)</a>
+              <p style="margin:8px 0 0">Ele também fica neste link. Qualquer dúvida, me chama no Instagram ${C.instagramUser}.</p>`;
+            scroll(); return;
+          }
+        } catch {}
+        setTimeout(poll, 4000);
+      };
+      poll();
+    } catch (e) {
+      erro.textContent = /^(Confere|Faltou|Muita|Deu um)/.test(e.message || "") ? e.message : "Deu um probleminha aqui. Tenta de novo?";
+      btn.disabled = false; btn.textContent = "Gerar meu Pix · " + C.planner.preco;
+    }
+  });
+}
+
+window.__mika = {get open() { return open; }, openChat, closeChat, userText, match, actionCard, abrirPixNoChat, get history() { return history.slice(); }};
 })();

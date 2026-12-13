@@ -10,10 +10,13 @@ window.MIKA = {
   instagramUser: '@souamika.ela',
   telegram: 'https://t.me/+80LNT9JMam5hMWVk',
 
-  /* Planner (teste até 15/01): link de pagamento Asaas, Pix R$ 27,90 */
+  /* Planner (teste até 15/01): Pix R$ 27,90 dentro da conversa (Worker
+     mika-planner, modelo Match). O link Asaas fica só de reserva: se o
+     worker estiver vazio, o botão do planner volta a abrir o link. */
   planner: {
     nome: 'Planner Princípios da Minha Mãe — Casa, Fé e Rotina 2027',
     preco: 'R$ 27,90',
+    worker: 'https://mika-planner.painel-demo.workers.dev',
     link: 'https://www.asaas.com/000/c/pn6ikec07dgc2lt0',
     brinde: 'brinde/amostra-7-dias-mika.pdf'
   },
