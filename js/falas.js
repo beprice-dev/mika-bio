@@ -10,7 +10,7 @@
                   O chat sorteia uma e nunca repete a última usada.
        audio    : (opcional) nome do áudio da pasta assets/audio que
                   toca junto, só na primeira vez do assunto.
-       acao     : (opcional) 'telegram' | 'instagram' | 'compras'
+       acao     : (opcional) 'telegram' | 'instagram' | 'compras' | 'planner'
                   mostra o botão certo embaixo da resposta.
        botoes   : (opcional) atalhos que aparecem depois.
    - Para criar uma fala nova: copie uma linha ["...", "..."], cole
@@ -30,12 +30,17 @@ window.MIKA_FALAS = {
     gostos:    'Seus gostos',
     rotina:    'Como é seu dia?',
     compras:   'Onde você compra?',
+    planner:   'Meu planner 🌸',
+    planner_oferta: 'Mostra 💌',
+    planner_digital: 'É digital ou físico?',
+    planner_serve: 'Serve pra mim?',
+    planner_depois: 'Depois eu vejo',
     instagram: 'Seu Instagram',
     preco:     'Quanto custa?',
     despedida: 'Tchau, Mika',
     inicio:    'Voltar pro começo'
   },
-  menu: ['previas', 'sobre', 'compras', 'instagram'],
+  menu: ['previas', 'sobre', 'planner', 'compras', 'instagram'],
 
   assuntos: {
 
@@ -46,7 +51,7 @@ window.MIKA_FALAS = {
         ["Oiii, chegou quem eu queria 😏", "esse cantinho é pra você me conhecer melhor", "por onde a gente começa?"],
         ["Oi, amore 💋", "fica à vontade, tá?", "escolhe aí embaixo ou me manda uma mensagem"]
       ],
-      botoes: ['previas', 'sobre', 'compras', 'instagram']
+      botoes: ['previas', 'sobre', 'planner', 'compras', 'instagram']
     },
 
     saudacao: {
@@ -139,7 +144,7 @@ window.MIKA_FALAS = {
         ["De tarde eu atendo cliente de viagem, tudo online", "de noite... depende do dia rsrs"],
         ["Quarta tem aula de dança 💃", "é meu momento favorito da semana"]
       ],
-      botoes: ['gostos', 'previas']
+      botoes: ['planner', 'gostos', 'previas']
     },
 
     treino: {
@@ -341,6 +346,57 @@ window.MIKA_FALAS = {
       botoes: ['viagens', 'gostos']
     },
 
+
+    /* planner: aquecimento primeiro (pergunta íntima), oferta só depois da resposta.
+       Quem não é público não entra no ramo e segue pros destinos de sempre. */
+    planner: {
+      palavras: ['planner', 'agenda', 'devocional', 'organizar a casa', 'organizacao', 'checklist', 'principios da minha mae', 'fe e rotina', 'casa e fe', 'rotina da casa'],
+      respostas: [
+        ["Ai, posso te mostrar uma coisa que eu fiz? 🌸", "mas antes me conta: como você organiza sua semana e sua casa hoje?"],
+        ["Esse é meu segredinho rsrs", "me fala: o que mais pesa na sua rotina hoje?"],
+        ["Fiz um planner pensando nas mulheres que cuidam de tudo 💌", "você também sente a cabeça cheia de coisa pra lembrar?"],
+        ["Allora... esse assunto é especial pra mim", "como tá sua rotina em casa, amor? bagunçada ou sob controle?"]
+      ],
+      pergunta: 'planner_oferta',
+      botoes: ['planner_oferta', 'sobre']
+    },
+
+    planner_oferta: {
+      acao: 'planner',
+      respostas: [
+        ["Eu te entendo, amor 🥹", "foi por isso que fiz o Planner Princípios da Minha Mãe — Casa, Fé e Rotina 2027", "30 devocionais curtinhos, planner do ano todo com letra grande, checklist da casa e controle simples do dinheiro", "R$ 27,90 no Pix, uma vez só. Pagou, recebeu na hora 💌"],
+        ["Então você é das minhas 🌸", "meu planner junta casa, fé e rotina num lugar só, sem complicação", "letra grande, um passinho por dia", "tá R$ 27,90 no Pix, e chega na hora"],
+        ["Ai, obrigada por me contar 💋", "olha o que eu preparei pra gente: meu Planner Princípios da Minha Mãe 2027", "devocional, casa organizada e dinheiro sob controle, tudo simples", "R$ 27,90 no Pix, uma vez só"]
+      ],
+      botoes: ['planner_digital', 'planner_serve', 'planner_depois']
+    },
+
+    planner_digital: {
+      acao: 'planner',
+      respostas: [
+        ["É digital, amor 💌", "você recebe o PDF na hora do pagamento", "usa no celular ou imprime do seu jeitinho"],
+        ["Digital, pra chegar rapidinho 🌸", "pagou no Pix, o planner é seu na hora"]
+      ],
+      botoes: ['planner_serve', 'planner_depois']
+    },
+
+    planner_serve: {
+      acao: 'planner',
+      respostas: [
+        ["Ele foi feito pra mulher que cuida de tudo 🥹", "letra grande, sem complicação, um passinho por dia", "sem perfeição, com constância"],
+        ["Se sua cabeça vive cheia, serve sim 🌸", "é pra organizar a casa, a fé e a rotina sem se esgotar"]
+      ],
+      botoes: ['planner_digital', 'planner_depois']
+    },
+
+    planner_depois: {
+      respostas: [
+        ["Tá bom, sem pressa 💌", "ele fica aqui na minha página quando você quiser", "me segue no Instagram pra gente não se perder?"],
+        ["Claro, amor 🌸", "quando quiser, é só voltar aqui e me pedir o planner"]
+      ],
+      botoes: ['instagram', 'sobre']
+    },
+
     /* quando nada combina */
     fallback: {
       respostas: [
@@ -355,7 +411,7 @@ window.MIKA_FALAS = {
   },
 
   /* ordem de prioridade quando uma frase combina com vários assuntos */
-  prioridade: ['grosseria', 'explicito', 'assistente', 'encontro', 'preco', 'invasiva', 'politica', 'previas', 'compras',
+  prioridade: ['grosseria', 'explicito', 'assistente', 'encontro', 'planner', 'preco', 'invasiva', 'politica', 'previas', 'compras',
     'instagram', 'viagens', 'treino', 'gostos', 'rotina', 'sobre', 'como_esta', 'elogio', 'saudade', 'bom_dia', 'boa_tarde',
     'boa_noite', 'despedida', 'agradecimento', 'risada', 'saudacao']
 };

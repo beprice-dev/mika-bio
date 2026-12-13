@@ -10,6 +10,13 @@ window.MIKA = {
   instagramUser: '@souamika.ela',
   telegram: 'https://t.me/+80LNT9JMam5hMWVk',
 
+  /* Planner (teste até 15/01): link de pagamento Asaas, Pix R$ 27,90 */
+  planner: {
+    nome: 'Planner Princípios da Minha Mãe — Casa, Fé e Rotina 2027',
+    preco: 'R$ 27,90',
+    link: 'https://www.asaas.com/000/c/pn6ikec07dgc2lt0'
+  },
+
   /* Fotos (troque o arquivo na pasta img mantendo o mesmo nome) */
   fotos: {
     topo: 'img/mika_hero.webp',

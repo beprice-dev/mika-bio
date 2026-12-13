@@ -3,7 +3,7 @@
    Nada é salvo: sem cookies, sem localStorage, sem envio para servidor.
 
    GANCHO PARA BACKEND (futuro): se existir window.MIKA_CHAT_ADAPTER com
-     reply(texto, contexto) -> Promise<{ mensagens:[...], botoes:[...], acao:'telegram'|'instagram'|'compras' } | null>
+     reply(texto, contexto) -> Promise<{ mensagens:[...], botoes:[...], acao:'telegram'|'instagram'|'compras'|'planner' } | null>
    o chat pergunta a ele primeiro quando a pessoa digita. Se ele devolver null
    ou der erro, o chat usa o acervo de falas. Nunca coloque chave no navegador:
    o adapter deve chamar um servidor seu. */
@@ -128,9 +128,9 @@ function actionCard(kind) {
   const w = el("div", kind === "compras" ? "shopc new" : "lk new");
   if (kind === "compras") { const ul = el("ul", "shop"); shopList(ul); w.append(ul); }
   else {
-    const a = el("a", "btn " + (kind === "telegram" ? "pri" : "ghost"));
-    a.href = kind === "telegram" ? C.telegram : C.instagram; a.target = "_blank"; a.rel = "noopener";
-    a.append(icon(kind === "telegram" ? "tg" : "ig"), el("span", "", kind === "telegram" ? "Prévias exclusivas no Telegram" : "Seguir " + C.instagramUser));
+    const a = el("a", "btn " + (kind === "instagram" ? "ghost" : "pri"));
+    a.href = kind === "telegram" ? C.telegram : kind === "planner" ? C.planner.link : C.instagram; a.target = "_blank"; a.rel = "noopener";
+    a.append(icon(kind === "telegram" ? "tg" : kind === "planner" ? "heart" : "ig"), el("span", "", kind === "telegram" ? "Prévias exclusivas no Telegram" : kind === "planner" ? "Quero meu planner · " + C.planner.preco + " no Pix" : "Seguir " + C.instagramUser));
     a.dataset.kind = kind; w.append(a);
   }
   log.append(w); scroll();
