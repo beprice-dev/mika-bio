@@ -143,7 +143,14 @@ function chips(keys) {
   keysOk.forEach(k => { const b = el("button", "chip", F.botoes[k]); b.type = "button"; b.dataset.go = k; w.append(b); });
   log.append(w); scroll();
 }
-async function speak(msgs, {audio, acao, botoes} = {}) {
+function imageStrip(srcs) {
+  const w = el("div", "imgs new");
+  srcs.forEach(src => { const a = el("a"); a.href = src; a.target = "_blank"; a.rel = "noopener";
+    const im = el("img"); im.src = src; im.alt = "Página do Planner Princípios da Minha Mãe"; im.loading = "lazy";
+    a.append(im); w.append(a); });
+  log.append(w); scroll();
+}
+async function speak(msgs, {audio, acao, botoes, imagens} = {}) {
   const t = ++tok;
   log.querySelectorAll(".act").forEach(x => x.remove());
   for (let i = 0; i < msgs.length; i++) {
@@ -157,6 +164,7 @@ async function speak(msgs, {audio, acao, botoes} = {}) {
     await wait(180);
   }
   if (t !== tok) return;
+  if (imagens && imagens.length) { await wait(200); imageStrip(imagens); }
   if (acao) { await wait(200); actionCard(acao); }
   chips(botoes);
 }
@@ -165,19 +173,49 @@ function sayIntent(key) {
   let audio = null;
   if (a.audio && !audioPlayed.has(a.audio)) { audio = a.audio; audioPlayed.add(a.audio); }
   lastIntent = key; pending = a.pergunta || null;
-  return speak(pick(F.assuntos[key] ? key : "fallback"), {audio, acao: a.acao, botoes: a.botoes});
+  return speak(pick(F.assuntos[key] ? key : "fallback"), {audio, acao: a.acao, botoes: a.botoes, imagens: a.imagens});
 }
+/* Intent matching próprio (sem dependência; avaliado Fuse.js ~6,8kb gzip,
+   mas aqui bastam ~70 linhas): pontuação por frase/palavra, fuzzy leve
+   (Levenshtein <=1 em palavra >=5 letras), negação e contexto. */
+const STOP = new Set("a o e de da do das dos em no na nos nas pra para por com sem que eu voce vc me te se um uma uns umas meu minha seu sua isso esse essa este esta ai aqui la ja mais muito".split(" "));
+const tokens = n => n.trim().split(" ").filter(w => w && !STOP.has(w));
+function lev1(a, b) { /* distância <= 1 */
+  if (Math.abs(a.length - b.length) > 1) return false;
+  let i = 0, j = 0, d = 0;
+  while (i < a.length && j < b.length) {
+    if (a[i] === b[j]) { i++; j++; }
+    else { if (++d > 1) return false; if (a.length > b.length) i++; else if (b.length > a.length) j++; else { i++; j++; } }
+  }
+  return d + (a.length - i) + (b.length - j) <= 1;
+}
+const plannerCtx = () => !!lastIntent && lastIntent.startsWith("planner");
 function match(text) {
-  const n = norm(text);
+  const n = norm(text), toks = tokens(n);
+  const neg = /\b(nao|nunca|sem)\b[^.]{0,24}\b(telegram|previa|grupo|vip)\b/.test(n);
+  let best = null, bestScore = 0;
   for (const key of F.prioridade) {
     const a = F.assuntos[key]; if (!a || !a.palavras) continue;
+    if (neg && (key === "previas" || key === "preco" || key === "encontro")) continue;
+    /* compradora no assunto planner nunca é desviada */
+    if (plannerCtx() && ["previas", "preco", "gostos", "encontro", "compras"].includes(key)
+        && !/telegram|previa|grupo|vip/.test(n)) continue;
+    let score = 0;
     for (const raw of a.palavras) {
       const kw = norm(raw).trim(); if (!kw) continue;
-      const hit = kw.length <= 4 && !kw.includes(" ") ? n.includes(" " + kw + " ") : n.includes(" " + kw);
-      if (hit) return key;
+      if (kw.includes(" ")) { if (n.includes(" " + kw + " ") || n.includes(" " + kw)) score += 10 + kw.length; }
+      else if (kw.length <= 4) { if (n.includes(" " + kw + " ")) score += 6; }
+      else {
+        for (const t of toks) {
+          if (t === kw || t.startsWith(kw)) { score += 8; break; }
+          if (t.length >= 5 && lev1(t, kw)) { score += 5; break; }
+        }
+      }
     }
+    if (plannerCtx() && key.startsWith("planner")) score *= 1.5;
+    if (score > bestScore) { bestScore = score; best = key; }
   }
-  return null;
+  return bestScore >= 5 ? best : null;
 }
 async function userText(text) {
   text = String(text).trim().slice(0, 300); if (!text) return;
@@ -190,7 +228,9 @@ async function userText(text) {
     } catch (e) { /* cai para o acervo */ }
   }
   let key = match(text);
-  if (!key && pending) key = pending;
+  const isQuestion = text.includes("?") || /^(como|quanto|quantas|qual|quais|onde|quando|por ?que|o que|tem|da pra|posso|aceita|serve|e digital|e fisico)\b/i.test(norm(text).trim());
+  if (!key && pending && !isQuestion && text.length <= 80) key = pending;
+  if (!key && plannerCtx()) key = "planner_fallback";
   return sayIntent(key || "fallback");
 }
 function go(key, label) {

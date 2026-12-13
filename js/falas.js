@@ -35,6 +35,10 @@ window.MIKA_FALAS = {
     planner_digital: 'É digital ou físico?',
     planner_serve: 'Serve pra mim?',
     planner_depois: 'Depois eu vejo',
+    planner_conteudo: 'O que tem dentro?',
+    planner_entrega: 'Como recebo?',
+    planner_garantia: 'Tem garantia?',
+    planner_preco: 'Quanto custa o planner?',
     instagram: 'Seu Instagram',
     preco:     'Quanto custa?',
     despedida: 'Tchau, Mika',
@@ -363,25 +367,28 @@ window.MIKA_FALAS = {
 
     planner_oferta: {
       acao: 'planner',
+      imagens: ['img/planner/capa.jpg', 'img/planner/devocional.jpg', 'img/planner/checklist.jpg', 'img/planner/financas.jpg'],
       respostas: [
-        ["Eu te entendo demais, amor 🥹", "foi exatamente por isso que eu fiz o Planner Princípios da Minha Mãe — Casa, Fé e Rotina 2027", "são 58 páginas: 30 devocionais curtinhos pra começar o dia com Deus, planner do ano todo, checklist da casa e controle simples do dinheiro", "tudo com letra grande, sem complicação, um passinho por dia", "é R$ 27,90 uma vez só no Pix — menos de 8 centavos por dia do ano", "pagou, ele chega na hora pra você começar 2027 leve 🌸"],
-        ["Então você é das minhas mesmo 🌸", "olha o que eu preparei: meu Planner Princípios da Minha Mãe 2027", "devocional de manhã, casa organizada sem se esgotar e o dinheiro da casa sob controle", "58 páginas pensadas pra mulher que cuida de tudo e merece cuidar dela também", "R$ 27,90 no Pix, pagamento único, sem mensalidade", "janeiro é o mês de recomeçar — que tal começar organizada dessa vez? 💌"],
-        ["Ai, obrigada por confiar em mim 💋", "deixa eu te mostrar o que vai te ajudar: o Planner Princípios da Minha Mãe — Casa, Fé e Rotina 2027", "30 dias de devocional, metas e meses do ano, checklist diário, semanal e mensal da casa e finanças domésticas simples", "letra grande, linguagem simples, feito pra usar de verdade — não pra ficar na gaveta", "sai por R$ 27,90 no Pix, uma vez só, e você recebe na hora", "toca aqui embaixo que eu te entrego o seu 🌸"],
-        ["Sabe o que minha mãe falava? 🥹", "quem não organiza a casa, vive cansada dentro dela", "por isso fiz esse planner: fé, casa e rotina num lugar só, do jeitinho que ela me ensinou", "58 páginas, 30 devocionais, checklist completo e controle do dinheiro", "R$ 27,90 no Pix — menos que uma pizza pra organizar seu ano inteiro", "pagamento seguro e entrega na hora, amor 💌"]
+        ["Eu te entendo demais, amor 🥹", "foi exatamente por isso que eu fiz o Planner Princípios da Minha Mãe — Casa, Fé e Rotina 2027", "são 58 páginas: 30 devocionais curtinhos pra começar o dia com Deus, planner do ano todo, checklist da casa e controle simples do dinheiro", "tudo com letra grande, sem complicação, um passinho por dia", "é R$ 27,90 uma vez só no Pix — menos de 8 centavos por dia do ano", "pagou, ele chega na hora pra você começar 2027 leve 🌸", "ah, e não estranha, tá? o pagamento sai em nome da minha empresa, a Price Digital — sou eu mesma por trás 💌"],
+        ["Então você é das minhas mesmo 🌸", "olha o que eu preparei: meu Planner Princípios da Minha Mãe 2027", "devocional de manhã, casa organizada sem se esgotar e o dinheiro da casa sob controle", "58 páginas pensadas pra mulher que cuida de tudo e merece cuidar dela também", "R$ 27,90 no Pix, pagamento único, sem mensalidade", "janeiro é o mês de recomeçar — que tal começar organizada dessa vez? 💌", "no pagamento vai aparecer o nome da minha empresa, Price Digital, tá? é o meu planner mesmo 🌸"],
+        ["Ai, obrigada por confiar em mim 💋", "deixa eu te mostrar o que vai te ajudar: o Planner Princípios da Minha Mãe — Casa, Fé e Rotina 2027", "30 dias de devocional, metas e meses do ano, checklist diário, semanal e mensal da casa e finanças domésticas simples", "letra grande, linguagem simples, feito pra usar de verdade — não pra ficar na gaveta", "sai por R$ 27,90 no Pix, uma vez só, e você recebe na hora", "toca aqui embaixo que eu te entrego o seu 🌸", "só um avisinho: no Pix aparece minha empresa, Price Digital — não estranha, sou eu 💌"],
+        ["Sabe o que minha mãe falava? 🥹", "quem não organiza a casa, vive cansada dentro dela", "por isso fiz esse planner: fé, casa e rotina num lugar só, do jeitinho que ela me ensinou", "58 páginas, 30 devocionais, checklist completo e controle do dinheiro", "R$ 27,90 no Pix — menos que uma pizza pra organizar seu ano inteiro", "pagamento seguro e entrega na hora, amor 💌", "e olha: o pagamento sai em nome da Price Digital, minha empresa — pode confiar 🌸"]
       ],
       botoes: ['planner_digital', 'planner_serve', 'planner_depois']
     },
 
     planner_digital: {
+      palavras: ['digital ou fisico', 'e digital', 'e fisico', 'impresso', 'vem pelo correio', 'chega em casa', 'pdf', 'imprimir', 'posso imprimir', 'da pra imprimir'],
       acao: 'planner',
       respostas: [
-        ["É digital, amor 💌", "pagou no Pix, você recebe o PDF na hora — sem esperar correio, sem frete", "usa no celular ou imprime só as páginas que quiser", "ele fica seu pra sempre, tá?"],
+        ["É digital, amor 💌", "pagou no Pix, você baixa o PDF na hora da confirmação — sem esperar correio, sem frete", "usa no celular ou imprime só as páginas que quiser", "ele fica seu pra sempre, tá?"],
         ["Digital, e isso é a melhor parte 🌸", "chega rapidinho no seu celular assim que o Pix confirma", "aí você imprime do seu jeitinho ou usa direto na tela", "quer o seu agora? é só tocar aqui embaixo"]
       ],
       botoes: ['planner_serve', 'planner_depois']
     },
 
     planner_serve: {
+      palavras: ['serve pra mim', 'serve para mim', 'tenho 50', 'tenho 60', 'pouco tecnologica', 'nao sou tecnologica', 'sou mae', 'tenho filhos', 'minha idade'],
       acao: 'planner',
       respostas: [
         ["Serve, e foi feito pensando em você 🥹", "letra grande, sem palavra difícil, um passinho por dia", "não é pra mulher perfeita, é pra mulher real que cuida de tudo", "em 5 minutinhos por dia sua casa e sua cabeça já respiram melhor"],
@@ -398,6 +405,100 @@ window.MIKA_FALAS = {
       botoes: ['instagram', 'sobre']
     },
 
+    /* --- perguntas reais de cliente do planner (teste de cliente 13/12) --- */
+    planner_conteudo: {
+      palavras: ['o que tem dentro', 'que tem dentro', 'tem dentro', 'conteudo do planner', 'o que vem', 'vem o que', 'sumario', 'o que vou receber', 'me mostra o planner', 'mostra o planner', 'ver o planner', 'amostra', 'exemplo de pagina', 'como ele e', 'como e o planner', 'devocional tem', 'checklist tem'],
+      acao: 'planner',
+      imagens: ['img/planner/capa.jpg', 'img/planner/devocional.jpg', 'img/planner/checklist.jpg', 'img/planner/financas.jpg'],
+      respostas: [
+        ["Deixa eu te mostrar, amor 🌸", "são 58 páginas: carta minha pra você, 30 devocionais curtinhos, metas de 2027 e os 12 meses organizados", "tem checklist da casa (todo dia, semana e mês), finanças da casa simples e páginas dos princípios da minha mãe pra você escrever os seus", "olha as fotinhos dele aqui embaixo 👇", "tudo letra grande, sem palavra difícil. R$ 27,90 no Pix, uma vez só 💌"],
+        ["Claro que mostro 💌", "dentro tem: 30 devocionais pra começar o dia com Deus, planner de 2027 mês a mês, checklist completo da casa e controle do dinheiro", "58 páginas no total, feitas pra mulher real usar de verdade", "dá uma olhadinha nas páginas aqui embaixo 🌸", "quer o seu? toca no botão que eu te entrego na hora"]
+      ],
+      botoes: ['planner_entrega', 'planner_garantia', 'planner_depois']
+    },
+
+    planner_paginas: {
+      palavras: ['quantas paginas', 'numero de paginas', 'paginas tem', 'quantas folhas', 'tamanho do planner', 'quantas pagina'],
+      acao: 'planner',
+      respostas: [
+        ["São 58 páginas, amor 🌸", "30 devocionais, os 12 meses de 2027, checklist da casa, finanças e os princípios", "letra grande e espaçosa, pra ler sem cansar a vista 💌"]
+      ],
+      botoes: ['planner_conteudo', 'planner_entrega']
+    },
+
+    planner_entrega: {
+      palavras: ['como recebo', 'como eu recebo', 'recebo como', 'como chega', 'chega como', 'depois que pago', 'depois do pix', 'apos o pagamento', 'envia por onde', 'manda por onde', 'chega no email', 'chega no whatsapp', 'link de download', 'baixar', 'download'],
+      acao: 'planner',
+      respostas: [
+        ["É simples, amor 💌", "você toca no botão aqui embaixo, paga o Pix de R$ 27,90 e o planner em PDF chega pra você na hora, assim que o pagamento confirma", "você baixa no celular e ele fica seu pra sempre — usa na tela ou imprime as páginas que quiser 🌸", "se travar qualquer coisinha, me chama no Instagram que eu resolvo, tá?"],
+        ["Pagou, chegou 🌸", "o PDF é liberado na hora da confirmação do Pix, direto pra você baixar no celular", "sem correio, sem frete, sem espera 💌"]
+      ],
+      botoes: ['planner_conteudo', 'planner_garantia']
+    },
+
+    planner_pagamento: {
+      palavras: ['cartao', 'credito', 'debito', 'parcela', 'parcelar', 'boleto', 'so pix', 'aceita pix', 'forma de pagamento', 'formas de pagamento', 'como pago', 'como eu pago', 'pagar como'],
+      acao: 'planner',
+      respostas: [
+        ["Nesse link é Pix ou boleto, amor 💌", "o Pix é o mais rapidinho: pagou, o planner chega na hora", "são R$ 27,90 uma vez só, sem mensalidade e sem parcela escondida 🌸", "ah, e no pagamento aparece o nome da minha empresa, Price Digital — sou eu mesma, tá?"]
+      ],
+      botoes: ['planner_entrega', 'planner_garantia']
+    },
+
+    planner_preco: {
+      palavras: ['quanto custa o planner', 'preco do planner', 'valor do planner', 'quanto e o planner', 'quanto sai', 'custa quanto'],
+      acao: 'planner',
+      respostas: [
+        ["R$ 27,90, amor 🌸", "uma vez só no Pix, sem mensalidade", "menos de 8 centavos por dia pra organizar seu 2027 inteiro 💌", "no pagamento aparece minha empresa, Price Digital — não estranha, tá?"]
+      ],
+      botoes: ['planner_conteudo', 'planner_entrega']
+    },
+
+    planner_garantia: {
+      palavras: ['garantia', 'devolve', 'devolver', 'reembolso', 'se nao gostar', 'se eu nao gostar', 'dinheiro de volta', 'cancelar a compra', 'arrepend'],
+      acao: 'planner',
+      respostas: [
+        ["Tem sim, amor 💌", "se você comprar e sentir que não é pra você, me chama no Instagram em até 7 dias que eu devolvo seu dinheiro, sem burocracia", "quero você leve, não presa numa compra 🌸", "mas ó: quem começa o devocional de manhã dificilmente larga rsrs"]
+      ],
+      botoes: ['planner_conteudo', 'planner_entrega']
+    },
+
+    planner_caro: {
+      palavras: ['caro', 'muito caro', 'achei caro', 'ta caro', 'salgado', 'sem dinheiro', 'apertada', 'desconto no planner', 'promocao do planner'],
+      acao: 'planner',
+      respostas: [
+        ["Eu entendo, amor 🥹", "por isso deixei em R$ 27,90 uma vez só — menos que uma pizza, e dura o ano inteiro", "são menos de 8 centavos por dia pra sua casa, sua fé e seu dinheiro em ordem", "e tem garantia de 7 dias: não serviu, devolvo seu dinheiro 💌"]
+      ],
+      botoes: ['planner_conteudo', 'planner_depois']
+    },
+
+    planner_seguro: {
+      palavras: ['e confiavel', 'confiavel', 'golpe', 'e seguro', 'seguro comprar', 'empresa', 'cnpj', 'nome de quem', 'quem vende', 'price digital', 'e verdade isso'],
+      acao: 'planner',
+      respostas: [
+        ["Pode confiar, amor 💌", "o pagamento é pelo Asaas, que é uma plataforma de pagamento conhecida, e sai em nome da minha empresa, a Price Digital", "é o meu planner mesmo — o nome diferente é só o da empresa por trás da Mika 🌸", "e se não gostar, em 7 dias eu devolvo seu dinheiro"]
+      ],
+      botoes: ['planner_conteudo', 'planner_entrega']
+    },
+
+    planner_quero: {
+      palavras: ['quero comprar', 'quero o planner', 'quero meu planner', 'vou comprar', 'quero pagar', 'manda o link', 'link do planner', 'onde compro o planner', 'como compro'],
+      acao: 'planner',
+      respostas: [
+        ["Aaaai, que alegria 🌸", "toca no botão aqui embaixo, paga o Pix de R$ 27,90 e ele chega na hora", "só não estranha: no pagamento aparece minha empresa, Price Digital, tá? sou eu 💌"]
+      ],
+      botoes: ['planner_entrega', 'planner_garantia']
+    },
+
+    planner_fallback: {
+      acao: 'planner',
+      respostas: [
+        ["Me conta melhor, amor? 🌸", "quer saber o que tem dentro, como você recebe ou da garantia?", "toca numa opção aqui embaixo que eu te explico direitinho"],
+        ["Ai, não quero te deixar com dúvida 💌", "pergunta de novo do seu jeitinho, ou toca aqui embaixo"]
+      ],
+      botoes: ['planner_conteudo', 'planner_entrega', 'planner_garantia', 'planner_depois']
+    },
+
     /* quando nada combina */
     fallback: {
       respostas: [
@@ -412,7 +513,10 @@ window.MIKA_FALAS = {
   },
 
   /* ordem de prioridade quando uma frase combina com vários assuntos */
-  prioridade: ['grosseria', 'explicito', 'assistente', 'encontro', 'planner', 'preco', 'invasiva', 'politica', 'previas', 'compras',
+  prioridade: ['grosseria', 'explicito', 'assistente', 'encontro',
+    'planner_conteudo', 'planner_paginas', 'planner_entrega', 'planner_pagamento', 'planner_preco',
+    'planner_garantia', 'planner_caro', 'planner_seguro', 'planner_quero', 'planner_digital', 'planner_serve',
+    'planner', 'preco', 'invasiva', 'politica', 'previas', 'compras',
     'instagram', 'viagens', 'treino', 'gostos', 'rotina', 'sobre', 'como_esta', 'elogio', 'saudade', 'bom_dia', 'boa_tarde',
     'boa_noite', 'despedida', 'agradecimento', 'risada', 'saudacao']
 };
