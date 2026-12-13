@@ -108,7 +108,7 @@ function audioBubble(info, caption) {
 
 /* ================= chat ================= */
 const log = $("#log"), body = $("#cbody");
-let tok = 0, started = false, lastIntent = null, pending = null;
+let tok = 0, started = false, lastIntent = null, pending = null, lastUserText = "";
 const lastPick = {}, audioPlayed = new Set(), history = [];
 const scroll = () => { body.scrollTop = body.scrollHeight; };
 function pick(key) {
@@ -129,8 +129,9 @@ function actionCard(kind) {
   if (kind === "compras") { const ul = el("ul", "shop"); shopList(ul); w.append(ul); }
   else {
     const a = el("a", "btn " + (kind === "instagram" ? "ghost" : "pri"));
-    a.href = kind === "telegram" ? C.telegram : kind === "planner" ? C.planner.link : C.instagram; a.target = "_blank"; a.rel = "noopener";
-    a.append(icon(kind === "telegram" ? "tg" : kind === "planner" ? "heart" : "ig"), el("span", "", kind === "telegram" ? "Prévias exclusivas no Telegram" : kind === "planner" ? "Quero meu planner · " + C.planner.preco + " no Pix" : "Seguir " + C.instagramUser));
+    a.href = kind === "telegram" ? C.telegram : kind === "planner" ? C.planner.link : kind === "brinde" ? C.planner.brinde : C.instagram; a.target = "_blank"; a.rel = "noopener";
+    if (kind === "brinde") a.setAttribute("download", "");
+    a.append(icon(kind === "telegram" ? "tg" : (kind === "planner" || kind === "brinde") ? "heart" : "ig"), el("span", "", kind === "telegram" ? "Prévias exclusivas no Telegram" : kind === "planner" ? "Quero meu planner · " + C.planner.preco + " no Pix" : kind === "brinde" ? "🎁 Baixar meus 7 dias grátis (PDF)" : "Seguir " + C.instagramUser));
     a.dataset.kind = kind; w.append(a);
   }
   log.append(w); scroll();
@@ -173,7 +174,9 @@ function sayIntent(key) {
   let audio = null;
   if (a.audio && !audioPlayed.has(a.audio)) { audio = a.audio; audioPlayed.add(a.audio); }
   lastIntent = key; pending = a.pergunta || null;
-  return speak(pick(F.assuntos[key] ? key : "fallback"), {audio, acao: a.acao, botoes: a.botoes, imagens: a.imagens});
+  const espelho = (lastUserText || "").slice(0, 60);
+  const msgs = pick(F.assuntos[key] ? key : "fallback").map(m => m.replace("{resposta}", espelho || "isso aí"));
+  return speak(msgs, {audio, acao: a.acao, botoes: a.botoes, imagens: a.imagens});
 }
 /* Intent matching próprio (sem dependência; avaliado Fuse.js ~6,8kb gzip,
    mas aqui bastam ~70 linhas): pontuação por frase/palavra, fuzzy leve
@@ -219,6 +222,7 @@ function match(text) {
 }
 async function userText(text) {
   text = String(text).trim().slice(0, 300); if (!text) return;
+  lastUserText = text;
   bubble(text, "u");
   const ad = window.MIKA_CHAT_ADAPTER;
   if (ad && typeof ad.reply === "function") {

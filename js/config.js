@@ -14,7 +14,8 @@ window.MIKA = {
   planner: {
     nome: 'Planner Princípios da Minha Mãe — Casa, Fé e Rotina 2027',
     preco: 'R$ 27,90',
-    link: 'https://www.asaas.com/000/c/pn6ikec07dgc2lt0'
+    link: 'https://www.asaas.com/000/c/pn6ikec07dgc2lt0',
+    brinde: 'brinde/amostra-7-dias-mika.pdf'
   },
 
   /* Fotos (troque o arquivo na pasta img mantendo o mesmo nome) */
