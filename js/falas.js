@@ -41,12 +41,15 @@ window.MIKA_FALAS = {
     planner_entrega: 'Como recebo?',
     planner_garantia: 'Tem garantia?',
     planner_preco: 'Quanto custa o planner?',
+    planner_pers: 'Planner personalizado pra minha mãe 🎁',
+    planner_pers_sem: 'Sem devocional, por favor',
+    planner_pers_com: 'Com devocional, ela ama',
     instagram: 'Seu Instagram',
     preco:     'Quanto custa?',
     despedida: 'Tchau, Mika',
     inicio:    'Voltar pro começo'
   },
-  menu: ['previas', 'sobre', 'planner', 'compras', 'instagram'],
+  menu: ['previas', 'sobre', 'planner', 'planner_pers', 'compras', 'instagram'],
 
   assuntos: {
 
@@ -364,7 +367,7 @@ window.MIKA_FALAS = {
         ["Allora... princípios de mãe a gente carrega pra vida, né?", "a minha dizia: casa organizada começa na cabeça descansada, e cabeça descansada começa com Deus de manhã", "me fala: você tem um momentinho seu antes da casa acordar, ou já levanta no corre?"]
       ],
       pergunta: 'planner_brinde',
-      botoes: ['planner_brinde', 'planner_oferta', 'sobre']
+      botoes: ['planner_brinde', 'planner_oferta', 'planner_pers', 'sobre']
     },
 
     /* brinde: NÃO é pedaço do planner (erro corrigido 13/12). Isca sazonal que
@@ -400,7 +403,7 @@ window.MIKA_FALAS = {
         ["Ai, obrigada por confiar em mim 💋", "deixa eu te mostrar o que vai te ajudar: o Planner Princípios da Minha Mãe — Casa, Fé e Rotina 2027", "30 dias de devocional, metas e os 12 meses do ano, checklist do dia, da semana e do mês, e as finanças da casa sem complicação", "feito pra ficar aberto na mesa da cozinha, não guardado na gaveta", "sai por R$ 27,90 no Pix, uma vez só, e você recebe na hora", "toca aqui embaixo que eu te entrego o seu 🌸", "só um avisinho: no Pix aparece minha empresa, Price Digital — não estranha, sou eu 💌"],
         ["Sabe o que minha mãe falava? 🥹", "quem não organiza a casa, vive cansada dentro dela", "por isso fiz esse planner: o devocional da manhã, o checklist da casa e o caderninho das contas, tudo num lugar só, do jeitinho que ela me ensinou", "58 páginas, 30 devocionais, checklist completo e controle do dinheiro", "R$ 27,90 no Pix — menos que uma pizza pra organizar seu ano inteiro", "pagamento seguro e entrega na hora, amor 💌", "e olha: o pagamento sai em nome da Price Digital, minha empresa — pode confiar 🌸"]
       ],
-      botoes: ['planner_brinde', 'planner_digital', 'planner_serve', 'planner_depois']
+      botoes: ['planner_pers', 'planner_brinde', 'planner_digital', 'planner_serve', 'planner_depois']
     },
 
     planner_digital: {
@@ -516,6 +519,32 @@ window.MIKA_FALAS = {
       botoes: ['planner_entrega', 'planner_garantia']
     },
 
+    planner_pers: {
+      palavras: ['personalizado', 'personalizada', 'pra minha mae', 'para minha mae', 'presente pra mae', 'presente para mae', 'sem devocional', 'versao sem devocional', 'nome dela na capa', 'dedicatoria'],
+      acao: 'planner_pers',
+      respostas: [
+        ["Ai, que filho mais lindo você é 🥹", "consigo sim: faço um planner só pra sua mãe, do jeitinho dela", "o nome dela vai na capa, sua dedicatória logo no começo e, se quiser, uma foto de vocês dois dentro 💌", "e ó: pode ser com devocional ou sem devocional, do jeito que ela gosta", "são R$ 79,90 no Pix, uma vez só — é feito à mão pra ela, não é o planner igual pra todo mundo", "depois que você me passar o nome dela, a dedicatória e a foto, eu entrego prontinho em até 24 horas pra você presentear 🎁", "toca aqui embaixo e me conta os detalhes dela, vai"],
+        ["Consigo, e vou amar fazer 🌸", "um planner personalizado pra sua mãe: nome dela na capa, sua dedicatória, foto de vocês se quiser, e a rotina montada pensando nela", "sem devocional se ela preferir assim, tá? quem manda é o jeitinho dela", "R$ 79,90 no Pix, entrega em até 24 horas depois que eu receber os dados dela", "imagina a carinha dela abrindo um presente com o nome dela na capa 🥹", "toca aqui embaixo pra montar o dela comigo"]
+      ],
+      botoes: ['planner_pers_sem', 'planner_pers_com', 'planner_oferta']
+    },
+
+    planner_pers_sem: {
+      acao: 'planner_pers',
+      respostas: [
+        ["Perfeito, sem devocional então 💌", "fica só a parte que ela vai amar: casa organizada, rotina leve, dinheiro anotado e os princípios dela", "me passa o nome dela e a dedicatória aqui embaixo que eu já começo o dela"]
+      ],
+      botoes: ['planner_oferta']
+    },
+
+    planner_pers_com: {
+      acao: 'planner_pers',
+      respostas: [
+        ["Ai, ela é das minhas então 🌸", "com devocional curtinho pras manhãs dela, do jeitinho que minha mãe fazia", "me passa o nome dela e a dedicatória aqui embaixo que eu já começo o dela"]
+      ],
+      botoes: ['planner_oferta']
+    },
+
     planner_fallback: {
       acao: 'planner',
       respostas: [
@@ -541,7 +570,7 @@ window.MIKA_FALAS = {
   /* ordem de prioridade quando uma frase combina com vários assuntos */
   prioridade: ['grosseria', 'explicito', 'assistente', 'encontro',
     'planner_conteudo', 'planner_paginas', 'planner_entrega', 'planner_pagamento', 'planner_preco',
-    'planner_garantia', 'planner_caro', 'planner_seguro', 'planner_quero', 'planner_brinde_depois', 'planner_brinde', 'planner_digital', 'planner_serve',
+    'planner_garantia', 'planner_caro', 'planner_seguro', 'planner_quero', 'planner_pers', 'planner_brinde_depois', 'planner_brinde', 'planner_digital', 'planner_serve',
     'planner', 'preco', 'invasiva', 'politica', 'previas', 'compras',
     'instagram', 'viagens', 'treino', 'gostos', 'rotina', 'sobre', 'como_esta', 'elogio', 'saudade', 'bom_dia', 'boa_tarde',
     'boa_noite', 'despedida', 'agradecimento', 'risada', 'saudacao']

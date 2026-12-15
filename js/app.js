@@ -127,6 +127,13 @@ async function typeFor(text, t) {
 function actionCard(kind) {
   const w = el("div", kind === "compras" ? "shopc new" : "lk new");
   if (kind === "compras") { const ul = el("ul", "shop"); shopList(ul); w.append(ul); }
+  else if (kind === "planner_pers" && C.plannerPersonalizado.worker) {
+    const b = el("button", "btn pri");
+    b.type = "button"; b.dataset.kind = kind;
+    b.append(icon("heart"), el("span", "", "Montar o planner dela · " + C.plannerPersonalizado.preco + " no Pix"));
+    b.addEventListener("click", () => abrirPixPersonalizado());
+    w.append(b);
+  }
   else if (kind === "planner" && C.planner.worker) {
     /* Pix dentro da conversa (abrirPixNoChat, no fim deste arquivo):
        botão, não link — a cliente não sai do chat pra pagar. */
@@ -310,20 +317,28 @@ if (C.abrirApos > 0 && !P.has("fechado")) setTimeout(() => { if (!userActed && !
    (usa C, el, log e scroll daqui); fora dele quebraria. O actionCard do
    planner chama abrirPixNoChat() quando C.planner.worker está preenchido;
    sem worker, o botão volta a ser o link Asaas (reserva). */
-function abrirPixNoChat() {
-  const base = (C.planner.worker || "").replace(/\/$/, "");
+function abrirPixNoChat(produto) {
+  const pers = produto === 'personalizado';
+  const cfg = pers ? C.plannerPersonalizado : C.planner;
+  const base = (cfg.worker || "").replace(/\/$/, "");
   if (!base) { window.open(C.planner.link, "_blank", "noopener"); return; }
   const aberta = log.querySelector(".pixbox");
   if (aberta) { aberta.scrollIntoView({block: "center"}); return; }
   const w = el("div", "lk new pixbox");
   w.style.cssText = "width:min(330px,88%)";
   w.innerHTML = `
-    <p style="margin:0 0 8px">Pra eu te entregar aqui mesmo, me passa rapidinho:</p>
+    <p style="margin:0 0 8px">${pers ? "Me conta dela pra eu montar o planner só pra ela 💌" : "Pra eu te entregar aqui mesmo, me passa rapidinho:"}</p>
+    ${pers ? `<input class="pix-mae" placeholder="Nome da sua mãe (vai na capa)" style="width:100%;margin:4px 0;padding:10px;border-radius:10px;border:1px solid #ccc;box-sizing:border-box">
+    <textarea class="pix-dedicatoria" placeholder="Sua dedicatória pra ela (opcional)" rows="2" style="width:100%;margin:4px 0;padding:10px;border-radius:10px;border:1px solid #ccc;box-sizing:border-box"></textarea>
+    <select class="pix-devocional" style="width:100%;margin:4px 0;padding:10px;border-radius:10px;border:1px solid #ccc;box-sizing:border-box">
+      <option value="sem">Sem devocional</option><option value="com">Com devocional</option>
+    </select>
+    <label style="display:block;margin:6px 0">Foto de vocês (opcional) <input class="pix-foto" type="file" accept="image/*" style="width:100%"></label>` : ""}
     <input class="pix-nome" placeholder="Seu nome completo" autocomplete="name" style="width:100%;margin:4px 0;padding:10px;border-radius:10px;border:1px solid #ccc;box-sizing:border-box">
     <input class="pix-email" placeholder="Seu e-mail" type="email" autocomplete="email" style="width:100%;margin:4px 0;padding:10px;border-radius:10px;border:1px solid #ccc;box-sizing:border-box">
     <input class="pix-cpf" placeholder="Seu CPF (só números)" inputmode="numeric" style="width:100%;margin:4px 0;padding:10px;border-radius:10px;border:1px solid #ccc;box-sizing:border-box">
     <small>O CPF é exigido pelo banco pra gerar o Pix. O pagamento sai em nome da minha empresa, Price Digital.</small>
-    <button class="btn pri pix-gerar" type="button" style="width:100%;margin-top:8px">Gerar meu Pix · ${C.planner.preco}</button>
+    <button class="btn pri pix-gerar" type="button" style="width:100%;margin-top:8px">Gerar meu Pix · ${cfg.preco}</button>
     <p class="pix-erro" style="color:#b00;margin:6px 0 0"></p>`;
   log.append(w); scroll();
   w.querySelector(".pix-gerar").addEventListener("click", async (ev) => {
@@ -331,14 +346,25 @@ function abrirPixNoChat() {
     btn.disabled = true; btn.textContent = "Gerando seu Pix…"; erro.textContent = "";
     try {
       const r = await fetch(base + "/api/pedido", { method: "POST", headers: { "content-type": "application/json" },
-        body: JSON.stringify({ nome: w.querySelector(".pix-nome").value, email: w.querySelector(".pix-email").value, cpf: w.querySelector(".pix-cpf").value }) });
+        body: JSON.stringify(await (async () => {
+          const dados = { nome: w.querySelector(".pix-nome").value, email: w.querySelector(".pix-email").value, cpf: w.querySelector(".pix-cpf").value, produto: pers ? "personalizado" : "planner" };
+          if (pers) {
+            dados.mae = w.querySelector(".pix-mae").value;
+            dados.dedicatoria = w.querySelector(".pix-dedicatoria").value;
+            dados.devocional = w.querySelector(".pix-devocional").value;
+            const f = w.querySelector(".pix-foto").files[0];
+            if (f && f.size <= 1500000) { dados.fotoNome = f.name; dados.fotoBase64 = await new Promise(res => { const r = new FileReader(); r.onload = () => res(String(r.result).split(",")[1] || ""); r.readAsDataURL(f); }); }
+            else if (f) dados.fotoNome = f.name + " (enviar no Instagram)";
+          }
+          return dados;
+        })()) });
       const j = await r.json().catch(() => ({}));
-      if (!r.ok) throw new Error(j.erro === "cpf" ? "Confere o CPF pra mim? Parece incompleto." : j.erro === "dados" ? "Faltou nome ou e-mail, amor." : j.erro === "limite" ? "Muita tentativa seguida, amor. Espera um pouquinho e tenta de novo?" : "Deu um probleminha aqui. Tenta de novo?");
+      if (!r.ok) throw new Error(j.erro === "cpf" ? "Confere o CPF pra mim? Parece incompleto." : j.erro === "mae" ? "Me conta o nome da sua mãe, amor? Vai na capa 💌" : j.erro === "dados" ? "Faltou nome ou e-mail, amor." : j.erro === "limite" ? "Muita tentativa seguida, amor. Espera um pouquinho e tenta de novo?" : "Deu um probleminha aqui. Tenta de novo?");
       w.innerHTML = `
         <p style="margin:0 0 8px">Prontinho! Paga aqui mesmo, sem sair da nossa conversa 💌</p>
         <img alt="QR Code Pix" style="width:220px;max-width:100%;border-radius:12px" src="data:image/png;base64,${j.qr}">
         <button class="btn pri pix-copiar" type="button" style="width:100%;margin-top:8px">Copiar código Pix</button>
-        <p class="pix-status" style="margin:8px 0 0">Assim que o Pix cair, eu te entrego o planner aqui. Fica nesta tela, tá?</p>`;
+        <p class="pix-status" style="margin:8px 0 0">${pers ? "Assim que o Pix cair, eu começo o dela e te entrego em até 24 horas. Fica nesta tela, tá?" : "Assim que o Pix cair, eu te entrego o planner aqui. Fica nesta tela, tá?"}</p>`;
       scroll();
       w.querySelector(".pix-copiar").addEventListener("click", async (e2) => {
         try { await navigator.clipboard.writeText(j.payload); e2.currentTarget.textContent = "Código copiado ✓"; } catch { prompt("Copia o código Pix:", j.payload); }
@@ -350,6 +376,10 @@ function abrirPixNoChat() {
         if (Date.now() - t0 > 30 * 60e3) { st.textContent = "O Pix expirou. Toca de novo no planner que eu gero outro pra você."; w.classList.remove("pixbox"); return; }
         try {
           const s = await (await fetch(`${base}/api/status?id=${j.id}&t=${j.token}`)).json();
+          if (s.status === "pago" && pers) {
+            w.innerHTML = `<p style="margin:0">Recebi! 🎉 Já vou montar o planner da sua mãe com todo carinho. Te entrego em até 24 horas no e-mail que você deixou. Qualquer coisinha, me chama no Instagram ${C.instagramUser} 💌</p>`;
+            scroll(); return;
+          }
           if (s.status === "pago" && s.pdf) {
             w.innerHTML = `<p style="margin:0 0 8px">Recebi! 🎉 Seu planner chegou, amor. Baixa aqui e guarda com carinho:</p>
               <a class="btn pri" style="width:100%;box-sizing:border-box" href="${base}${s.pdf}" target="_blank" rel="noopener" download>📥 Baixar meu planner (PDF)</a>
@@ -361,11 +391,12 @@ function abrirPixNoChat() {
       };
       poll();
     } catch (e) {
-      erro.textContent = /^(Confere|Faltou|Muita|Deu um)/.test(e.message || "") ? e.message : "Deu um probleminha aqui. Tenta de novo?";
-      btn.disabled = false; btn.textContent = "Gerar meu Pix · " + C.planner.preco;
+      erro.textContent = /^(Confere|Faltou|Muita|Deu um|Me conta)/.test(e.message || "") ? e.message : "Deu um probleminha aqui. Tenta de novo?";
+      btn.disabled = false; btn.textContent = "Gerar meu Pix · " + cfg.preco;
     }
   });
 }
 
-window.__mika = {get open() { return open; }, openChat, closeChat, userText, match, actionCard, abrirPixNoChat, get history() { return history.slice(); }};
+const abrirPixPersonalizado = () => abrirPixNoChat('personalizado');
+window.__mika = {get open() { return open; }, openChat, closeChat, userText, match, actionCard, abrirPixNoChat, abrirPixPersonalizado, get history() { return history.slice(); }};
 })();

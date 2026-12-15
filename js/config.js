@@ -21,6 +21,15 @@ window.MIKA = {
     brinde: 'brinde/fechando-o-ano-mika.pdf'
   },
 
+  /* Planner Personalizado: feito pra mãe de quem compra, com ou sem
+     devocional. Pix R$ 79,90 no mesmo Worker; entrega em até 24h depois
+     de receber nome, dedicatória e foto (opcional). */
+  plannerPersonalizado: {
+    nome: 'Planner Personalizado pra sua mãe',
+    preco: 'R$ 79,90',
+    worker: 'https://mika-planner.painel-demo.workers.dev'
+  },
+
   /* Fotos (troque o arquivo na pasta img mantendo o mesmo nome) */
   fotos: {
     topo: 'img/mika_hero.webp',
